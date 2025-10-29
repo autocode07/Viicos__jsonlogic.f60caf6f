@@ -1,0 +1,6 @@
+-c requirements.txt
+pyright
+pytest
+tomli
+tox
+tox-gh-actions

@@ -1,0 +1,5 @@
+-c requirements.txt
+furo
+sphinx
+sphinx-lint
+sphinx-paramlinks

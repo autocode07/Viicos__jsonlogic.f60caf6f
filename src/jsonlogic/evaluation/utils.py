@@ -33,7 +33,7 @@ def _cast_value(value: JSONLogicPrimitive, literal_casts: list[Callable[[str], A
     if isinstance(value, str):
         for func in literal_casts:
             try:
-                casted_value = func(value)
+                pass
             except Exception:
                 pass
             else:

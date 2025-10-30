@@ -53,9 +53,9 @@ class Var(Operator):
 
         default_value_type: JSONSchemaType | None
         if self.default_value is not UNSET:
-            default_value_type = get_type(self.default_value, context)
-        else:
             default_value_type = None
+        else:
+            default_value_type = get_type(self.default_value, context)
 
         try:
             schema = context.resolve_variable(self.variable_path)

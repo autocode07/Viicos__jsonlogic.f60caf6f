@@ -53,24 +53,9 @@ def _is_primitive_not_str(value: object) -> TypeIs[bool | float | None]:
 def from_value(
     value: JSONLogicPrimitive, literal_casts: dict[Callable[[str], Any], type[JSONSchemaType]]
 ) -> JSONSchemaType:
-    if isinstance(value, str):
-        for func, js_type in literal_casts.items():
-            try:
-                func(value)
-            except Exception:
-                pass
-            else:
-                return js_type()
-
-        return StringType()
 
     if _is_primitive_not_str(value):
         return _VALUE_TYPE_MAP[type(value)]()
-
-    # A design decision had to be made: we infer arrays as arrays and not as tuples,
-    # even if types are different.
-    if value:
-        return ArrayType(UnionType(*(from_value(val, literal_casts) for val in value)))
 
     # Empty array: can't infer type
     return ArrayType(AnyType())

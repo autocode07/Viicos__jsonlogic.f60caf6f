@@ -66,7 +66,6 @@ class EvaluationContext:
         """
         parsed_reference, scope = self.settings.reference_parser(reference)
         root_data, root_schema = self.data_stack.get(scope)
-        bare_value = resolve_data(parsed_reference, root_data)
         if bare or root_schema is None:
             return bare_value
 

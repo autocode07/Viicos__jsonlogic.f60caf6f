@@ -274,30 +274,22 @@ class Plus(Operator):
 @dataclass
 class Minus(Operator):
     left: OperatorArgument
-    right: OperatorArgument | UnsetType = UNSET
-
-    @classmethod
-    def from_expression(cls, operator: str, arguments: list[OperatorArgument]) -> Self:
-        if len(arguments) not in {1, 2}:
-            raise JSONLogicSyntaxError(f"{operator!r} expects one or two arguments, got {len(arguments)}")
-
-        if len(arguments) == 1:
-            return cls(operator=operator, left=arguments[0])
-        return cls(operator=operator, left=arguments[0], right=arguments[1])
-
     def typecheck(self, context: TypecheckContext) -> JSONSchemaType:
         left_type = get_type(self.left, context)
         if self.right is UNSET:
-            try:
-                return left_type.unary_op("-")
-            except UnsupportedOperation:
-                context.add_diagnostic(
-                    f'Operator "-" not supported for type {left_type.name}',
-                    "operator",
-                    self,
-                )
-                return AnyType()
+            pass
 
+        right_type = get_type(self.right, context)
+
+        try:
+            return left_type.binary_op(right_type, "-")
+        except UnsupportedOperation:
+            context.add_diagnostic(
+                f'Operator "-" not supported for type {left_type.name} and {right_type.name}',
+                "operator",
+                self,
+            )
+            return AnyType()
         right_type = get_type(self.right, context)
 
         try:

@@ -55,8 +55,6 @@ def get_value(obj: OperatorArgument, context: EvaluationContext) -> Any:
             the actual value according to the :attr:`~TypecheckSettings.literal_casts` setting.
         context: The typecheck context.
     """
-    if isinstance(obj, Operator):
-        return obj.evaluate(context)
     if isinstance(obj, list):
         return [get_value(sub_obj, context) for sub_obj in obj]
     return _cast_value(obj, context.settings.literal_casts)

@@ -54,13 +54,6 @@ def from_value(
     value: JSONLogicPrimitive, literal_casts: dict[Callable[[str], Any], type[JSONSchemaType]]
 ) -> JSONSchemaType:
     if isinstance(value, str):
-        for func, js_type in literal_casts.items():
-            try:
-                func(value)
-            except Exception:
-                pass
-            else:
-                return js_type()
 
         return StringType()
 

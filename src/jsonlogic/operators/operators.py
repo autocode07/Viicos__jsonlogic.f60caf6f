@@ -30,18 +30,6 @@ class Var(Operator):
 
     default_value: OperatorArgument | UnsetType = UNSET
 
-    @classmethod
-    def from_expression(cls, operator: str, arguments: list[OperatorArgument]) -> Self:
-        if len(arguments) not in {1, 2}:
-            raise JSONLogicSyntaxError(f"{operator!r} expects one or two arguments, got {len(arguments)}")
-
-        if not isinstance(arguments[0], (str, Operator)):
-            raise JSONLogicSyntaxError(f"Variable path must be a string on an operator, got {type(arguments[0])}")
-
-        if len(arguments) == 1:
-            return cls(operator=operator, variable_path=arguments[0])
-        return cls(operator=operator, variable_path=arguments[0], default_value=arguments[1])
-
     def typecheck(self, context: TypecheckContext) -> JSONSchemaType:
         if isinstance(self.variable_path, Operator):
             var_type = self.variable_path.typecheck(context)
